@@ -30,7 +30,9 @@ def rsi(close, n):
 
 
 def atr(df, n):
-    tr = pd.concat(
-        [df.High - df.Low,
-         (df.High - df.Close.shift()).abs(),
-         (df.Low - df.Close.shift()).abs()
+    r1 = df.High - df.Low
+    r2 = (df.High - df.Close.shift()).abs()
+    r3 = (df.Low - df.Close.shift()).abs()
+    tr = pd.concat([r1, r2, r3], axis=1).max(axis=1)
+    return tr.ewm(alpha=1 / n, adjust=False).mean()
+
